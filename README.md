@@ -1,80 +1,46 @@
-# 🚗 Sistema de Gestão de Frota
+# Sistema de Gestão de Frota
 
-Sistema desenvolvido em **Python** para auxiliar no gerenciamento de uma frota de veículos, permitindo o cadastro de veículos, registro de manutenções, abastecimentos, motoristas e geração de relatórios.
+Este projeto foi desenvolvido com o objetivo de praticar Programação Orientada a Objetos (POO) em Python através da implementação de um sistema de gerenciamento de frota de veículos.
 
-## 📋 Funcionalidades
-
-- ✅ Cadastro de veículos
-- 🔧 Registro de manutenções
-- ⛽ Registro de abastecimentos
-- 👤 Associação de motoristas aos veículos
-- 📊 Geração de relatório da frota
+O sistema permite cadastrar veículos, registrar manutenções e abastecimentos, associar motoristas aos veículos e gerar um relatório resumido da frota. Durante o desenvolvimento procurei organizar a aplicação utilizando classes para representar cada entidade do domínio e separar suas responsabilidades.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+# Tecnologias utilizadas
 
 - Python 3
+- Biblioteca padrão `datetime`
 - Programação Orientada a Objetos (POO)
-- Biblioteca `datetime`
 
 ---
 
-## 📂 Estrutura do Projeto
+# Estrutura do projeto
 
 ```
-📁 gestao-frota
-│── main.py
+gestao-frota/
+├── main.py          # Aplicação principal
 └── README.md
 ```
 
 ---
 
-## 🚀 Como Executar
+# Como pensei a solução
 
-### Clone o repositório
+Optei por estruturar o projeto utilizando Programação Orientada a Objetos para representar melhor os elementos de uma gestão de frota.
 
-```bash
-git clone https://github.com/seuusuario/gestao-frota.git
-```
+Cada veículo possui suas próprias informações, além do histórico de manutenções, abastecimentos e motoristas vinculados. Para isso, criei uma classe `Veiculo`, responsável por armazenar esses dados.
 
-### Acesse a pasta
+Também criei uma classe `Motorista`, responsável por representar os condutores cadastrados, e uma classe `GestaoFrota`, que centraliza todas as operações do sistema, como cadastro de veículos, registros e geração de relatórios.
 
-```bash
-cd gestao-frota
-```
-
-### Execute o projeto
-
-```bash
-python main.py
-```
+Essa separação torna o código mais organizado e facilita futuras evoluções do projeto.
 
 ---
 
-## 📌 Menu do Sistema
+# Funcionalidades implementadas
 
-```
-1 - Cadastrar Veículo
+### Cadastro de veículos
 
-2 - Registrar Manutenção
-
-3 - Registrar Abastecimento
-
-4 - Adicionar Motorista
-
-5 - Gerar Relatório
-
-6 - Sair
-```
-
----
-
-## 📖 Funcionalidades
-
-### 🚗 Cadastro de Veículos
-
-Permite cadastrar um novo veículo informando:
+Permite cadastrar um veículo informando:
 
 - Modelo
 - Marca
@@ -82,75 +48,135 @@ Permite cadastrar um novo veículo informando:
 - Placa
 - VIN
 
+Os veículos cadastrados ficam armazenados em memória durante a execução da aplicação.
+
 ---
 
-### 🔧 Registro de Manutenção
+### Registro de manutenções
 
-Cada manutenção registra:
+Para cada veículo é possível registrar:
 
-- Data
+- Data da manutenção
 - Serviço realizado
 - Quilometragem
-- Custo
+- Valor do serviço
+
+Cada manutenção é armazenada no histórico do veículo.
 
 ---
 
-### ⛽ Registro de Abastecimento
+### Registro de abastecimentos
 
 Permite registrar:
 
 - Data
-- Quantidade de combustível
+- Quantidade de combustível abastecida
 - Valor do abastecimento
 
----
-
-### 👤 Cadastro de Motoristas
-
-É possível associar um ou mais motoristas a um veículo.
+Essas informações ficam vinculadas ao veículo correspondente.
 
 ---
 
-### 📊 Relatório
+### Cadastro de motoristas
 
-Exibe um resumo da frota contendo:
+É possível associar um ou mais motoristas a um veículo através do nome e número da licença.
 
-- Veículo
-- Quantidade de manutenções
-- Quantidade de abastecimentos
+---
+
+### Relatório da frota
+
+O sistema gera um relatório contendo:
+
+- Veículos cadastrados
+- Quantidade de manutenções realizadas
+- Quantidade de abastecimentos registrados
 - Quantidade de motoristas vinculados
 
 ---
 
-## 🏗️ Conceitos Aplicados
+# Como executar o projeto
+
+## Pré-requisitos
+
+- Python 3.10 ou superior
+
+---
+
+## Executando
+
+Clone o repositório
+
+```bash
+git clone https://github.com/jebravim/gestao-frota.git
+```
+
+Entre na pasta
+
+```bash
+cd gestao-frota
+```
+
+Execute a aplicação
+
+```bash
+python main.py
+```
+
+---
+
+# Estrutura das classes
+
+## Veiculo
+
+Responsável por armazenar todas as informações relacionadas ao veículo, incluindo históricos de manutenção, abastecimentos e motoristas.
+
+## Motorista
+
+Representa um motorista cadastrado no sistema.
+
+## GestaoFrota
+
+Classe responsável por controlar toda a aplicação, concentrando as funcionalidades de cadastro, registros e geração de relatórios.
+
+---
+
+# Conceitos aplicados
 
 Durante o desenvolvimento foram utilizados conceitos como:
 
-- Programação Orientada a Objetos (POO)
-- Classes e Objetos
+- Programação Orientada a Objetos
 - Encapsulamento
-- Listas e Dicionários
-- Tratamento de Exceções
-- Organização em métodos
-- Manipulação de datas
+- Classes e Objetos
+- Composição entre classes
+- Manipulação de listas e dicionários
+- Tratamento de exceções (`try/except`)
+- Manipulação de datas utilizando `datetime`
 
 ---
 
-## 💡 Melhorias Futuras
+# Limitações atuais
 
-- Persistência em banco de dados
-- Interface gráfica
-- API REST com Flask ou FastAPI
-- Controle de usuários
+Como este projeto foi desenvolvido com foco no aprendizado de Programação Orientada a Objetos, algumas funcionalidades foram simplificadas.
+
+Atualmente:
+
+- Os dados ficam armazenados apenas em memória.
+- Não existe autenticação de usuários.
+- Não há persistência em banco de dados.
+- O sistema funciona exclusivamente pelo terminal.
+
+---
+
+# Possíveis melhorias futuras
+
+Algumas melhorias que poderiam ser implementadas em versões futuras:
+
+- Persistência dos dados utilizando SQLite ou PostgreSQL
+- Interface gráfica ou aplicação Web
+- API REST utilizando Flask ou FastAPI
+- Autenticação de usuários
 - Relatórios em PDF
-- Dashboard com gráficos
-- Histórico completo de manutenções e abastecimentos
-
----
-
-## 👨‍💻 Autor
-
-**José Eduardo Bravim Barbosa**
-
-- GitHub: https://github.com/jebravim
-- LinkedIn: https://www.linkedin.com/in/jos%C3%A9-eduardo-bravim-barbosa/
+- Dashboard com indicadores da frota
+- Pesquisa de veículos por placa ou modelo
+- Histórico detalhado de manutenções e abastecimentos
+- Testes automatizados
