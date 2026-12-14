@@ -17,8 +17,8 @@ O sistema permite cadastrar veículos, registrar manutenções e abastecimentos,
 # Estrutura do projeto
 
 ```
-gestao-frota/
-├── main.py          # Aplicação principal
+Sistema-de-frota-Python/
+├── Projeto.py          # Aplicação principal
 └── README.md
 ```
 
@@ -107,19 +107,19 @@ O sistema gera um relatório contendo:
 Clone o repositório
 
 ```bash
-git clone https://github.com/jebravim/gestao-frota.git
+git clone https://github.com/jebravim/Sistema-de-frota-Python.git
 ```
 
 Entre na pasta
 
 ```bash
-cd gestao-frota
+cd Sistema-de-frota-Python
 ```
 
 Execute a aplicação
 
 ```bash
-python main.py
+python Projeto.py
 ```
 
 ---
